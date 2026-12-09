@@ -18,16 +18,14 @@
       --accent: #1d3557;
       --warm: #9a3412;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #151412;
-        --ink: #f2efe9;
-        --body: #d6d3cd;
-        --muted: #a19d94;
-        --rule: #2d2a25;
-        --accent: #93b4dc;
-        --warm: #e09161;
-      }
+    [data-theme="dark"] {
+      --bg: #151412;
+      --ink: #f2efe9;
+      --body: #d6d3cd;
+      --muted: #a19d94;
+      --rule: #2d2a25;
+      --accent: #93b4dc;
+      --warm: #e09161;
     }
     *, *::before, *::after { box-sizing: border-box; }
     body {
@@ -56,7 +54,7 @@
       }
       aside { position: static !important; }
     }
-    aside { position: sticky; top: 3.75rem; }
+    aside { position: sticky; top: 4.25rem; }
     h1 {
       font-family: 'Newsreader', Georgia, serif;
       font-size: 2.4rem;
@@ -102,10 +100,29 @@
     .links a:hover span {
       color: var(--warm);
     }
-    .loc {
+    .aside-foot {
       margin-top: 1.5rem;
       font-size: 0.82rem;
       color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: 0.2rem 0.55rem;
+      font: inherit;
+      font-size: 0.78rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 0.12s ease, border-color 0.12s ease;
+    }
+    .theme-toggle:hover {
+      color: var(--warm);
+      border-color: var(--warm);
     }
     section { margin-bottom: 3rem; }
     section:last-child { margin-bottom: 0; }
@@ -175,6 +192,13 @@
       gap: 0.95rem;
     }
   </style>
+  <script>
+    (function () {
+      var saved = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+    })();
+  </script>
 </head>
 <body>
   <div class="wrap">
@@ -189,7 +213,10 @@
         <a href="https://www.linkedin.com/in/ulas-sert/">LinkedIn <span>/in/ulas-sert</span></a>
         <a href="mailto:ulas@ulassert.net">Email <span>ulas@ulassert.net</span></a>
       </nav>
-      <p class="loc">Turkey (Remote)</p>
+      <div class="aside-foot">
+        <span>Turkey (Remote)</span>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
+      </div>
     </aside>
 
     <main>
@@ -275,5 +302,21 @@
       </section>
     </main>
   </div>
+  <script>
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      function sync() {
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.textContent = isDark ? 'Light' : 'Dark';
+      }
+      sync();
+      btn.addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('theme', next);
+        sync();
+      });
+    })();
+  </script>
 </body>
 </html>
