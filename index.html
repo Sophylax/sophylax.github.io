@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ulaş Sert</title>
+  <meta name="description" content="Ulaş Sert - Lead Machine Learning & AI Systems Engineer. Agentic developer tooling, behavioral evaluation, enterprise RAG, NLP, and generative computer vision.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --text: #1a202c;
+      --muted: #4a5568;
+      --accent: #1f3a5f;
+      --accent-hover: #2b5082;
+      --rule: #cbd5e0;
+      --pill-bg: #edf2f7;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --surface: #132238;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --accent: #7aa2d4;
+        --accent-hover: #a3c2e8;
+        --rule: #253650;
+        --pill-bg: #1a2c47;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 3.5rem 1.25rem 4rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    header {
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    h1 {
+      margin: 0 0 0.25rem;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      margin: 0 0 1.15rem;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.65rem;
+      align-items: center;
+    }
+    nav a {
+      display: inline-block;
+      padding: 0.3rem 0.7rem;
+      border-radius: 5px;
+      background: var(--pill-bg);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    nav a:hover {
+      background: var(--accent);
+      color: var(--bg);
+    }
+    section {
+      margin-top: 2.15rem;
+    }
+    h2 {
+      margin: 0 0 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    p {
+      margin: 0 0 0.9rem;
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+    ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    li {
+      margin-bottom: 1rem;
+    }
+    li:last-child {
+      margin-bottom: 0;
+    }
+    .pub-title {
+      font-weight: 700;
+      display: block;
+    }
+    .pub-meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+      display: block;
+      margin-top: 0.1rem;
+    }
+    .oss-name {
+      font-weight: 700;
+    }
+    .oss-desc {
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Ulaş Sert</h1>
+      <p class="subtitle">Lead Machine Learning &amp; AI Systems Engineer · OBSS Teknoloji R&amp;D</p>
+      <nav aria-label="Primary links">
+        <a href="CV.pdf">CV (EN)</a>
+        <a href="CV_TR.pdf">CV (TR)</a>
+        <a href="bridgebidding.pdf">M.Sc. Thesis</a>
+        <a href="https://github.com/Sophylax">GitHub</a>
+        <a href="https://www.linkedin.com/in/ulas-sert/">LinkedIn</a>
+        <a href="mailto:ulas@ulassert.net">Email</a>
+      </nav>
+    </header>
+
+    <section aria-labelledby="about">
+      <h2 id="about">About</h2>
+      <p>
+        I am a Lead Machine Learning and AI Systems Engineer with 5+ years of R&amp;D experience in coding-agent developer tooling, behavioral evaluation infrastructure, enterprise RAG, NLP, and generative computer vision.
+      </p>
+      <p>
+        At OBSS Teknoloji's AI R&amp;D team, I focus on systems engineering for coding agents, including TypeScript behavioral regression harnesses, sandboxed cloud evaluation runners on Azure, and CLI-first agentic SDLC platforms. Previously, I completed my M.Sc. at Koç University AI Lab under Prof. Deniz Yuret, researching Deep Reinforcement Learning for bridge bidding and contributing to <a href="https://github.com/denizyuret/Knet.jl">Knet.jl</a>.
+      </p>
+    </section>
+
+    <section aria-labelledby="publications">
+      <h2 id="publications">Publications</h2>
+      <ul>
+        <li>
+          <span class="pub-title">DisGeM: Distractor Generation for Multiple Choice Questions with Span Masking</span>
+          <span class="pub-meta">
+            D. Çavuşoğlu, S. Şen, <strong>U. Sert</strong> · <em>Findings of ACL: EMNLP 2024</em>, pp. 9714-9732 ·
+            <a href="https://doi.org/10.18653/v1/2024.findings-emnlp.568">DOI</a> ·
+            <a href="https://github.com/obss/disgem">Code</a>
+          </span>
+        </li>
+        <li>
+          <span class="pub-title">Jury: A Comprehensive Evaluation Toolkit</span>
+          <span class="pub-meta">
+            D. Çavuşoğlu, S. Şen, <strong>U. Sert</strong>, S. Altınuç · <em>Journal of Open Source Software</em>, 9(97), 6452 (2024) ·
+            <a href="https://doi.org/10.21105/joss.06452">DOI</a> ·
+            <a href="https://github.com/obss/jury">Code</a>
+          </span>
+        </li>
+        <li>
+          <span class="pub-title">KU_ai at MEDIQA 2019: Domain-specific Pre-training and Transfer Learning for Medical NLI</span>
+          <span class="pub-meta">
+            C. Cengiz, <strong>U. Sert</strong>, D. Yuret · <em>18th BioNLP Workshop (ACL)</em>, 2019, pp. 427-436 ·
+            <a href="https://doi.org/10.18653/v1/W19-5045">DOI</a>
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="open-source">
+      <h2 id="open-source">Selected Open Source</h2>
+      <ul>
+        <li>
+          <a class="oss-name" href="https://github.com/obss/disgem">obss/disgem</a>
+          <span class="oss-desc">: Span-masking distractor generation for multiple-choice questions (EMNLP 2024 Findings).</span>
+        </li>
+        <li>
+          <a class="oss-name" href="https://github.com/obss/jury">obss/jury</a>
+          <span class="oss-desc">: Unified Python evaluation toolkit for NLP and NLG metrics (JOSS 2024).</span>
+        </li>
+        <li>
+          <a class="oss-name" href="https://github.com/Sophylax/BridgeBidding.jl">BridgeBidding.jl</a>
+          <span class="oss-desc">: Deep RL bridge bidding playground in Julia / Knet.jl (<a href="bridgebidding.pdf">M.Sc. thesis</a>).</span>
+        </li>
+        <li>
+          <a class="oss-name" href="https://github.com/Sophylax/envguard">envguard</a>
+          <span class="oss-desc">: Zero-config pre-commit secret scanner for Git repositories (Go).</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>Turkey (Remote)</span>
+      <a href="mailto:ulas@ulassert.net">ulas@ulassert.net</a>
+    </footer>
+  </main>
+</body>
+</html>
