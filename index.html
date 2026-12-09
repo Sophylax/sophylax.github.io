@@ -3,593 +3,277 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ulaş Sert | Lead Machine Learning &amp; AI Systems Engineer</title>
-  <meta name="description" content="Ulaş Sert, Lead Machine Learning & AI Systems Engineer. Agentic developer tooling, behavioral evaluation, enterprise RAG, NLP, and generative computer vision.">
+  <title>Ulaş Sert</title>
+  <meta name="description" content="Ulaş Sert - Lead Machine Learning & AI Systems Engineer at OBSS Teknoloji R&D. Agentic developer tooling, behavioral evaluation, enterprise RAG, NLP, and generative computer vision.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
   <style>
     :root {
-      --page-bg: #f1f5f9;
-      --card-bg: #ffffff;
-      --card-border: #cbd5e1;
-      --card-border-hover: #1f3a5f;
-      --text: #0f172a;
-      --text-secondary: #334155;
-      --muted: #475569;
-      --accent: #1f3a5f;
-      --accent-bright: #1d4ed8;
-      --badge-bg: #e2e8f0;
-      --badge-text: #1e293b;
-      --hero-bg-1: #0f1d33;
-      --hero-bg-2: #1f3a5f;
-      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-hover: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --bg: #f9f7f2;
+      --ink: #18181b;
+      --body: #27272a;
+      --muted: #52525b;
+      --rule: #ddd6c7;
+      --accent: #1d3557;
+      --warm: #9a3412;
     }
-
-    [data-theme="dark"] {
-      --page-bg: #0b1320;
-      --card-bg: #121e31;
-      --card-border: #243652;
-      --card-border-hover: #60a5fa;
-      --text: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --muted: #94a3b8;
-      --accent: #93c5fd;
-      --accent-bright: #60a5fa;
-      --badge-bg: #1c2e4a;
-      --badge-text: #e2e8f0;
-      --hero-bg-1: #070e1a;
-      --hero-bg-2: #152845;
-      --shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
-      --shadow-hover: 0 8px 22px rgba(0, 0, 0, 0.35);
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #151412;
+        --ink: #f2efe9;
+        --body: #d6d3cd;
+        --muted: #a19d94;
+        --rule: #2d2a25;
+        --accent: #93b4dc;
+        --warm: #e09161;
+      }
     }
-
     *, *::before, *::after { box-sizing: border-box; }
-
     body {
       margin: 0;
-      background: var(--page-bg);
-      color: var(--text);
-      font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      font-size: 16px;
-      line-height: 1.6;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 15.5px;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
-
-    .mono {
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    }
-
-    /* Hero band echoing the LinkedIn Swiss-drafting banner */
-    .hero {
-      position: relative;
-      background: linear-gradient(120deg, var(--hero-bg-1) 0%, var(--hero-bg-2) 100%);
-      color: #ffffff;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(to right, rgba(203, 213, 225, 0.07) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(203, 213, 225, 0.07) 1px, transparent 1px);
-      background-size: 40px 40px;
-      mask-image: linear-gradient(to right, transparent 10%, rgba(0, 0, 0, 0.9) 75%);
-      -webkit-mask-image: linear-gradient(to right, transparent 10%, rgba(0, 0, 0, 0.9) 75%);
-      pointer-events: none;
-    }
-
-    .hero-inner {
-      position: relative;
-      max-width: 820px;
+    .wrap {
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 3rem 1.5rem 2.5rem;
-    }
-
-    .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1rem;
-    }
-
-    .eyebrow {
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #93c5fd;
-      margin: 0 0 0.45rem;
-      font-weight: 500;
-    }
-
-    h1 {
-      margin: 0 0 0.4rem;
-      font-size: 2.35rem;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      line-height: 1.12;
-      color: #ffffff;
-    }
-
-    .subtitle {
-      margin: 0 0 1.45rem;
-      color: #cbd5e1;
-      font-size: 1.06rem;
-      max-width: 620px;
-    }
-
-    .theme-btn {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #e2e8f0;
-      border-radius: 6px;
-      padding: 0.35rem 0.65rem;
-      font-size: 0.78rem;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .theme-btn:hover {
-      background: rgba(255, 255, 255, 0.18);
-      border-color: rgba(255, 255, 255, 0.4);
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-      align-items: center;
-    }
-
-    nav a {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.46rem 0.9rem;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      color: #f8fafc;
-      background: rgba(255, 255, 255, 0.08);
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
-    }
-
-    nav a:hover {
-      background: rgba(255, 255, 255, 0.18);
-      border-color: rgba(255, 255, 255, 0.55);
-      transform: translateY(-1px);
-    }
-
-    nav a.primary {
-      background: #ffffff;
-      color: #0f1d33;
-      border-color: #ffffff;
-    }
-
-    nav a.primary:hover {
-      background: #e2e8f0;
-      border-color: #e2e8f0;
-    }
-
-    /* Main container */
-    main {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 2.25rem 1.5rem 3.5rem;
-    }
-
-    section {
-      margin-bottom: 2.5rem;
-    }
-
-    section:last-of-type {
-      margin-bottom: 0;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      gap: 0.6rem;
-      margin: 0 0 1rem;
-      padding-bottom: 0.45rem;
-      border-bottom: 2px solid var(--card-border);
-    }
-
-    .section-num {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent-bright);
-    }
-
-    h2 {
-      margin: 0;
-      font-size: 0.9rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text);
-    }
-
-    .about-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 8px;
-      padding: 1.35rem 1.5rem;
-      box-shadow: var(--shadow);
-      color: var(--text-secondary);
-    }
-
-    .about-card p {
-      margin: 0 0 0.85rem;
-    }
-
-    .about-card p:last-child {
-      margin-bottom: 0;
-    }
-
-    .about-card a {
-      color: var(--accent-bright);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .about-card a:hover {
-      text-decoration: underline;
-    }
-
-    /* Focus areas grid */
-    .grid-2 {
+      padding: 4.25rem 2rem 5rem;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.9rem;
+      grid-template-columns: 270px 1fr;
+      gap: 4.5rem;
+      align-items: start;
     }
-
-    @media (max-width: 640px) {
-      .grid-2 { grid-template-columns: 1fr; }
-      h1 { font-size: 1.9rem; }
-      .hero-inner { padding: 2.25rem 1.25rem 2rem; }
-      main { padding: 1.75rem 1.25rem 2.75rem; }
+    @media (max-width: 780px) {
+      .wrap {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        padding: 2.5rem 1.25rem 3.5rem;
+      }
+      aside { position: static !important; }
     }
-
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 8px;
-      padding: 1.15rem 1.25rem;
-      box-shadow: var(--shadow);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+    aside { position: sticky; top: 3.75rem; }
+    h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 2.4rem;
+      font-weight: 600;
+      margin: 0 0 0.4rem;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--ink);
     }
-
-    .card:hover {
-      border-color: var(--card-border-hover);
-      box-shadow: var(--shadow-hover);
+    .role {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin: 0 0 1.5rem;
     }
-
-    .focus-title {
-      margin: 0 0 0.35rem;
-      font-size: 0.98rem;
-      font-weight: 900;
-      color: var(--text);
-    }
-
-    .focus-desc {
-      margin: 0;
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-    }
-
-    /* Publications */
-    .pub-list {
+    .links {
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
+      gap: 0.35rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--rule);
     }
-
-    .pub-top {
+    .links a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.35rem;
+      align-items: baseline;
+      padding: 0.28rem 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.12s ease, border-color 0.12s ease;
     }
-
-    .badge {
-      display: inline-block;
-      padding: 0.18rem 0.52rem;
-      border-radius: 4px;
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      font-size: 0.74rem;
+    .links a span {
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 400;
+    }
+    .links a:hover {
+      color: var(--warm);
+      border-bottom-color: var(--rule);
+    }
+    .links a:hover span {
+      color: var(--warm);
+    }
+    .loc {
+      margin-top: 1.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    section { margin-bottom: 3rem; }
+    section:last-child { margin-bottom: 0; }
+    h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.38rem;
       font-weight: 600;
+      margin: 0 0 1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink);
+    }
+    p {
+      margin: 0 0 0.95rem;
+      color: var(--body);
+    }
+    p:last-child { margin-bottom: 0; }
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--rule);
+    }
+    a:hover {
+      color: var(--warm);
+      text-decoration-color: var(--warm);
+    }
+    .entry {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .entry:first-of-type { padding-top: 0.25rem; }
+    .entry:last-of-type { border-bottom: 0; padding-bottom: 0; }
+    .entry-head {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.25rem;
+      align-items: baseline;
+    }
+    @media (max-width: 540px) {
+      .entry-head { grid-template-columns: 1fr; gap: 0.2rem; }
+    }
+    .entry-title {
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+    .entry-meta {
+      font-size: 0.82rem;
+      color: var(--warm);
+      font-weight: 500;
       white-space: nowrap;
     }
-
-    .pub-title {
-      font-weight: 900;
-      font-size: 1.02rem;
-      color: var(--text);
-      line-height: 1.35;
-      margin: 0 0 0.3rem;
-    }
-
-    .pub-authors {
-      font-size: 0.92rem;
+    .entry-sub {
+      font-size: 0.9rem;
       color: var(--muted);
-      margin: 0 0 0.65rem;
+      margin-top: 0.28rem;
     }
-
-    .pub-authors strong {
-      color: var(--text);
+    .entry-sub strong {
+      color: var(--ink);
+      font-weight: 600;
     }
-
-    .link-row {
+    .entry-links {
+      margin-top: 0.4rem;
+      font-size: 0.85rem;
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .link-pill {
-      display: inline-block;
-      padding: 0.22rem 0.6rem;
-      border-radius: 4px;
-      border: 1px solid var(--card-border);
-      color: var(--accent);
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-decoration: none;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .link-pill:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--card-bg);
-    }
-
-    /* Open source cards */
-    .oss-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .oss-name {
-      font-weight: 900;
-      font-size: 0.98rem;
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .oss-name:hover {
-      text-decoration: underline;
-    }
-
-    .oss-desc {
-      margin: 0;
-      font-size: 0.91rem;
-      color: var(--text-secondary);
-    }
-
-    .oss-desc a {
-      color: var(--accent-bright);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .oss-desc a:hover {
-      text-decoration: underline;
-    }
-
-    footer {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 1.25rem 1.5rem 2.5rem;
-      border-top: 1px solid var(--card-border);
-      color: var(--muted);
-      font-size: 0.88rem;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    footer a {
-      color: var(--accent);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
+      gap: 0.95rem;
     }
   </style>
-  <script>
-    (function () {
-      var saved = localStorage.getItem('theme');
-      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
-    })();
-  </script>
 </head>
 <body>
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="hero-top">
-        <div>
-          <p class="eyebrow mono">OBSS Teknoloji · AI R&amp;D</p>
-          <h1>Ulaş Sert</h1>
-          <p class="subtitle">Lead Machine Learning &amp; AI Systems Engineer specializing in agentic developer tooling, behavioral evaluation, enterprise RAG, NLP, and generative computer vision.</p>
-        </div>
-        <button id="theme-toggle" class="theme-btn mono" type="button" aria-label="Toggle color theme">Dark</button>
-      </div>
-      <nav aria-label="Primary links">
-        <a class="primary" href="CV.pdf">CV (EN)</a>
-        <a href="CV_TR.pdf">CV (TR)</a>
-        <a href="bridgebidding.pdf">M.Sc. Thesis</a>
-        <a href="https://github.com/Sophylax">GitHub</a>
-        <a href="https://www.linkedin.com/in/ulas-sert/">LinkedIn</a>
-        <a href="mailto:ulas@ulassert.net">Email</a>
+  <div class="wrap">
+    <aside>
+      <h1>Ulaş Sert</h1>
+      <p class="role">Lead Machine Learning &amp; AI Systems Engineer at OBSS Teknoloji R&amp;D.</p>
+      <nav class="links" aria-label="Primary links">
+        <a href="CV.pdf">CV (English) <span>PDF ↗</span></a>
+        <a href="CV_TR.pdf">CV (Turkish) <span>PDF ↗</span></a>
+        <a href="bridgebidding.pdf">M.Sc. Thesis <span>PDF ↗</span></a>
+        <a href="https://github.com/Sophylax">GitHub <span>@Sophylax</span></a>
+        <a href="https://www.linkedin.com/in/ulas-sert/">LinkedIn <span>/in/ulas-sert</span></a>
+        <a href="mailto:ulas@ulassert.net">Email <span>ulas@ulassert.net</span></a>
       </nav>
-    </div>
-  </header>
+      <p class="loc">Turkey (Remote)</p>
+    </aside>
 
-  <main>
-    <section aria-labelledby="about">
-      <div class="section-head">
-        <span class="section-num mono">01</span>
+    <main>
+      <section aria-labelledby="about">
         <h2 id="about">About</h2>
-      </div>
-      <div class="about-card">
-        <p>
-          I build production AI systems and developer tooling with 5+ years of R&amp;D experience at OBSS Teknoloji. My current focus is on the systems engineering behind coding agents: TypeScript behavioral regression harnesses, sandboxed cloud evaluation runners on Azure, and CLI-first agentic software development platforms.
-        </p>
-        <p>
-          Previously, I completed my M.Sc. in Computer Science and Engineering at Koç University AI Lab under Prof. Deniz Yuret, researching Deep Reinforcement Learning for bridge bidding and maintaining <a href="https://github.com/denizyuret/Knet.jl">Knet.jl</a>.
-        </p>
-      </div>
-    </section>
+        <p>I work on the systems engineering side of AI: behavioral regression harnesses and sandboxed Azure cloud runners for coding agents, CLI-first agentic software development platforms, authorization-controlled enterprise RAG, and diffusion-based generative computer vision.</p>
+        <p>Before industry, I completed my M.Sc. at Koç University AI Lab under Prof. Deniz Yuret, researching Deep Reinforcement Learning for bridge bidding and contributing to <a href="https://github.com/denizyuret/Knet.jl">Knet.jl</a>.</p>
+      </section>
 
-    <section aria-labelledby="focus">
-      <div class="section-head">
-        <span class="section-num mono">02</span>
-        <h2 id="focus">Core Focus</h2>
-      </div>
-      <div class="grid-2">
-        <div class="card">
-          <h3 class="focus-title">Coding-Agent Tooling &amp; Eval</h3>
-          <p class="focus-desc">Behavioral regression harnesses, offline snapshot re-scoring, LLM-judged oracles, and unattended Azure Container Apps Sandbox runners.</p>
-        </div>
-        <div class="card">
-          <h3 class="focus-title">Enterprise RAG &amp; NLP</h3>
-          <p class="focus-desc">Authorization-controlled on-premises RAG, LlamaIndex agentic retrieval, Milvus, Semantic Cache, guardrails, and Turkish LLM evaluation.</p>
-        </div>
-        <div class="card">
-          <h3 class="focus-title">Generative Computer Vision</h3>
-          <p class="focus-desc">Diffusion-based product image inpainting and relighting pipelines for arbitrary and transparent objects using ComfyUI, CLIP, and segmentation.</p>
-        </div>
-        <div class="card">
-          <h3 class="focus-title">Deep RL &amp; Research</h3>
-          <p class="focus-desc">Minimal-feature bridge bidding via Deep RL, medical NLI transfer learning, and peer-reviewed work across EMNLP Findings, JOSS, and ACL BioNLP.</p>
-        </div>
-      </div>
-    </section>
-
-    <section aria-labelledby="publications">
-      <div class="section-head">
-        <span class="section-num mono">03</span>
+      <section aria-labelledby="publications">
         <h2 id="publications">Publications</h2>
-      </div>
-      <div class="pub-list">
-        <article class="card">
-          <div class="pub-top">
-            <span class="badge mono">EMNLP 2024 Findings</span>
-            <span class="badge mono">pp. 9714-9732</span>
+
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">DisGeM: Distractor Generation for Multiple Choice Questions with Span Masking</span>
+            <span class="entry-meta">EMNLP 2024 Findings</span>
           </div>
-          <h3 class="pub-title">DisGeM: Distractor Generation for Multiple Choice Questions with Span Masking</h3>
-          <p class="pub-authors">D. Çavuşoğlu, S. Şen, <strong>U. Sert</strong></p>
-          <div class="link-row">
-            <a class="link-pill mono" href="https://doi.org/10.18653/v1/2024.findings-emnlp.568">DOI</a>
-            <a class="link-pill mono" href="https://github.com/obss/disgem">Code</a>
+          <div class="entry-sub">D. Çavuşoğlu, S. Şen, <strong>U. Sert</strong> · pp. 9714-9732</div>
+          <div class="entry-links">
+            <a href="https://doi.org/10.18653/v1/2024.findings-emnlp.568">DOI</a>
+            <a href="https://github.com/obss/disgem">Code</a>
           </div>
         </article>
 
-        <article class="card">
-          <div class="pub-top">
-            <span class="badge mono">JOSS 2024</span>
-            <span class="badge mono">9(97), 6452</span>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Jury: A Comprehensive Evaluation Toolkit</span>
+            <span class="entry-meta">JOSS 2024</span>
           </div>
-          <h3 class="pub-title">Jury: A Comprehensive Evaluation Toolkit</h3>
-          <p class="pub-authors">D. Çavuşoğlu, S. Şen, <strong>U. Sert</strong>, S. Altınuç</p>
-          <div class="link-row">
-            <a class="link-pill mono" href="https://doi.org/10.21105/joss.06452">DOI</a>
-            <a class="link-pill mono" href="https://github.com/obss/jury">Code</a>
+          <div class="entry-sub">D. Çavuşoğlu, S. Şen, <strong>U. Sert</strong>, S. Altınuç · 9(97), 6452</div>
+          <div class="entry-links">
+            <a href="https://doi.org/10.21105/joss.06452">DOI</a>
+            <a href="https://github.com/obss/jury">Code</a>
           </div>
         </article>
 
-        <article class="card">
-          <div class="pub-top">
-            <span class="badge mono">ACL BioNLP 2019</span>
-            <span class="badge mono">pp. 427-436</span>
+        <article class="entry">
+          <div class="entry-head">
+            <span class="entry-title">KU_ai at MEDIQA 2019: Domain-specific Pre-training and Transfer Learning for Medical NLI</span>
+            <span class="entry-meta">ACL BioNLP 2019</span>
           </div>
-          <h3 class="pub-title">KU_ai at MEDIQA 2019: Domain-specific Pre-training and Transfer Learning for Medical NLI</h3>
-          <p class="pub-authors">C. Cengiz, <strong>U. Sert</strong>, D. Yuret</p>
-          <div class="link-row">
-            <a class="link-pill mono" href="https://doi.org/10.18653/v1/W19-5045">DOI</a>
+          <div class="entry-sub">C. Cengiz, <strong>U. Sert</strong>, D. Yuret · pp. 427-436</div>
+          <div class="entry-links">
+            <a href="https://doi.org/10.18653/v1/W19-5045">DOI</a>
           </div>
         </article>
-      </div>
-    </section>
+      </section>
 
-    <section aria-labelledby="open-source">
-      <div class="section-head">
-        <span class="section-num mono">04</span>
+      <section aria-labelledby="open-source">
         <h2 id="open-source">Selected Open Source</h2>
-      </div>
-      <div class="grid-2">
-        <div class="card">
-          <div class="oss-head">
-            <a class="oss-name mono" href="https://github.com/obss/disgem">obss/disgem</a>
-            <span class="badge mono">Python</span>
+
+        <div class="entry">
+          <div class="entry-head">
+            <a class="entry-title" href="https://github.com/obss/disgem">obss/disgem</a>
+            <span class="entry-meta">Python</span>
           </div>
-          <p class="oss-desc">Span-masking distractor generation for multiple-choice questions (EMNLP 2024 Findings).</p>
+          <div class="entry-sub">Span-masking distractor generation for multiple-choice questions.</div>
         </div>
 
-        <div class="card">
-          <div class="oss-head">
-            <a class="oss-name mono" href="https://github.com/obss/jury">obss/jury</a>
-            <span class="badge mono">Python</span>
+        <div class="entry">
+          <div class="entry-head">
+            <a class="entry-title" href="https://github.com/obss/jury">obss/jury</a>
+            <span class="entry-meta">Python</span>
           </div>
-          <p class="oss-desc">Unified evaluation toolkit for automated NLP and NLG metrics (JOSS 2024).</p>
+          <div class="entry-sub">Unified evaluation toolkit for automated NLP and NLG metrics.</div>
         </div>
 
-        <div class="card">
-          <div class="oss-head">
-            <a class="oss-name mono" href="https://github.com/Sophylax/BridgeBidding.jl">BridgeBidding.jl</a>
-            <span class="badge mono">Julia</span>
+        <div class="entry">
+          <div class="entry-head">
+            <a class="entry-title" href="https://github.com/Sophylax/BridgeBidding.jl">BridgeBidding.jl</a>
+            <span class="entry-meta">Julia</span>
           </div>
-          <p class="oss-desc">Deep RL bridge bidding playground in Knet.jl (<a href="bridgebidding.pdf">M.Sc. thesis</a>).</p>
+          <div class="entry-sub">Deep RL bridge bidding playground in Knet.jl (<a href="bridgebidding.pdf">M.Sc. thesis</a>).</div>
         </div>
 
-        <div class="card">
-          <div class="oss-head">
-            <a class="oss-name mono" href="https://github.com/Sophylax/envguard">envguard</a>
-            <span class="badge mono">Go</span>
+        <div class="entry">
+          <div class="entry-head">
+            <a class="entry-title" href="https://github.com/Sophylax/envguard">envguard</a>
+            <span class="entry-meta">Go</span>
           </div>
-          <p class="oss-desc">Zero-config pre-commit secret scanner for Git repositories.</p>
+          <div class="entry-sub">Zero-config pre-commit secret scanner for Git repositories.</div>
         </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <span>Turkey (Remote)</span>
-    <a href="mailto:ulas@ulassert.net">ulas@ulassert.net</a>
-  </footer>
-
-  <script>
-    (function () {
-      var btn = document.getElementById('theme-toggle');
-      function syncLabel() {
-        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        btn.textContent = isDark ? 'Light' : 'Dark';
-      }
-      syncLabel();
-      btn.addEventListener('click', function () {
-        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('theme', next);
-        syncLabel();
-      });
-    })();
-  </script>
+      </section>
+    </main>
+  </div>
 </body>
 </html>
